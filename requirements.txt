@@ -1,4 +1,4 @@
 Flask==3.0.3
 pytest==8.2.2
-m y s q l - c o n n e c t o r - p y t h o n  
-python-dotenv
+mysql-connector-python==8.4.0
+python-dotenv==1.0.1
