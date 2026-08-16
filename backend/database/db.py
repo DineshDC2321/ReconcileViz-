@@ -2,6 +2,10 @@ import mysql.connector
 import json
 import os
 from datetime import datetime
+from dotenv import load_dotenv
+
+# Load local .env file if it exists (ignored in Vercel)
+load_dotenv()
 
 SCHEMA_PATH = os.path.join(os.path.dirname(__file__), 'schema.sql')
 
