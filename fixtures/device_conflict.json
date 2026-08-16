@@ -1,0 +1,26 @@
+[
+  {
+    "clientId": "client-z",
+    "timestamp": "2026-08-16T10:00:05Z",
+    "deviceType": "mobile",
+    "changes": [
+      {
+        "selector": ".dashboard",
+        "property": "grid-template-columns",
+        "value": "1fr"
+      }
+    ]
+  },
+  {
+    "clientId": "client-a",
+    "timestamp": "2026-08-16T09:00:01Z",
+    "deviceType": "desktop",
+    "changes": [
+      {
+        "selector": ".dashboard",
+        "property": "grid-template-columns",
+        "value": "1fr 1fr 1fr"
+      }
+    ]
+  }
+]

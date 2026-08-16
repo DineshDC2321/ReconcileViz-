@@ -1,0 +1,64 @@
+/* ==================================================
+   CSS VARIABLES (DESIGN TOKENS)
+   ================================================== */
+:root {
+    /* Core Monochrome Palette */
+    --bg: #050505;
+    --surface: #0A0A0A;
+    --surface-hover: #141414;
+    --card: #0F0F0F;
+    --border: #202020;
+    --border-hover: #333333;
+    
+    /* Text */
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A1A1;
+    --text-muted: #666666;
+
+    /* Semantic Accents (Subtle) */
+    --accent-success: rgba(76, 175, 80, 0.8);
+    --accent-success-bg: rgba(76, 175, 80, 0.1);
+    --accent-warning: rgba(255, 152, 0, 0.8);
+    --accent-warning-bg: rgba(255, 152, 0, 0.1);
+    --accent-error: rgba(244, 67, 54, 0.8);
+    --accent-error-bg: rgba(244, 67, 54, 0.1);
+    --accent-active: #FFFFFF;
+
+    /* Spacing System */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    /* Typography */
+    --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+
+    /* Borders & Radii */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --border-width: 1px;
+
+    /* Animation Timings */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+    --bg: #FFFFFF;
+    --surface: #F9F9F9;
+    --surface-hover: #F0F0F0;
+    --card: #F5F5F5;
+    --border: #E5E5E5;
+    --border-hover: #CCCCCC;
+    
+    --text-primary: #111111;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+}

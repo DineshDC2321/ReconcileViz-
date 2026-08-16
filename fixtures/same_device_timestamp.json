@@ -1,0 +1,26 @@
+[
+  {
+    "clientId": "tablet-a",
+    "timestamp": "2026-08-16T10:00:01Z",
+    "deviceType": "tablet",
+    "changes": [
+      {
+        "selector": ".header",
+        "property": "background-color",
+        "value": "blue"
+      }
+    ]
+  },
+  {
+    "clientId": "tablet-b",
+    "timestamp": "2026-08-16T10:00:05Z",
+    "deviceType": "tablet",
+    "changes": [
+      {
+        "selector": ".header",
+        "property": "background-color",
+        "value": "red"
+      }
+    ]
+  }
+]

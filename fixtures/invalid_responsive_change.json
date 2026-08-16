@@ -1,0 +1,14 @@
+[
+  {
+    "clientId": "mobile-hacker",
+    "timestamp": "2026-08-16T10:00:00Z",
+    "deviceType": "mobile",
+    "changes": [
+      {
+        "selector": ".app",
+        "property": "width",
+        "value": "800px"
+      }
+    ]
+  }
+]

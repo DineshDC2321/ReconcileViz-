@@ -1,0 +1,26 @@
+[
+  {
+    "clientId": "client-z",
+    "timestamp": "2026-08-16T10:00:00Z",
+    "deviceType": "desktop",
+    "changes": [
+      {
+        "selector": ".footer",
+        "property": "margin",
+        "value": "10px"
+      }
+    ]
+  },
+  {
+    "clientId": "client-a",
+    "timestamp": "2026-08-16T10:00:00Z",
+    "deviceType": "desktop",
+    "changes": [
+      {
+        "selector": ".footer",
+        "property": "margin",
+        "value": "20px"
+      }
+    ]
+  }
+]

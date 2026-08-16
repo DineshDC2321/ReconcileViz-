@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReconcileViz | Real-Time UI Reconciliation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/animations.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon"></div>
+                    RECONCILEVIZ
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-view="view-dashboard">Overview</div>
+                <div class="nav-item" data-view="view-editor">Live Editor</div>
+                <div class="nav-item" data-view="view-conflicts">Conflict Center</div>
+                <div class="nav-item" data-view="view-events">Event Stream</div>
+                <div class="nav-item" data-view="view-audit">Audit Log</div>
+                <div class="nav-item" data-view="view-css">CSS Output</div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="dot"></div> ENGINE ONLINE
+                </div>
+                <div class="status-indicator">
+                    <div class="dot"></div> DB CONNECTED
+                </div>
+                <div style="margin-top:12px; opacity:0.5;">v1.0.0</div>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <div class="main-wrapper">
+            
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-title" id="topbar-title">OVERVIEW</div>
+                <div class="topbar-actions">
+                    <div class="status-indicator" style="margin:0;"><div class="dot"></div> LIVE</div>
+                    <div style="font-family:var(--font-mono)">12ms</div>
+                    <div title="Press Ctrl+K">⌘K</div>
+                </div>
+            </header>
+
+            <!-- VIEWS CONTAINER -->
+            <main class="view-container">
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="view-dashboard" class="view active">
+                    <div style="margin-bottom: var(--space-8);">
+                        <h1 class="hero-title">REAL-TIME UI RECONCILIATION</h1>
+                        <p class="hero-subtitle">Resolve responsive layout conflicts deterministically across devices.</p>
+                    </div>
+
+                    <h2 class="section-title">SYSTEM OVERVIEW</h2>
+                    <div class="metrics-grid">
+                        <div class="card metric-card">
+                            <div class="metric-label">Events Processed</div>
+                            <div class="metric-value" id="metric-events">0</div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-label">Conflicts</div>
+                            <div class="metric-value" id="metric-conflicts">0</div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-label">Resolved</div>
+                            <div class="metric-value" id="metric-resolved">0</div>
+                        </div>
+                        <div class="card metric-card">
+                            <div class="metric-label">Rejected</div>
+                            <div class="metric-value" id="metric-rejected">0</div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title" style="margin-top:var(--space-8)">LIVE ENGINE STATUS</h2>
+                    <div class="card" style="display:flex; justify-content:center; align-items:center; height:300px; position:relative; overflow:hidden;">
+                        <!-- Minimal SVG Flow Visualization -->
+                        <svg width="100%" height="100%" style="position:absolute; top:0; left:0; opacity:0.2;">
+                            <path d="M 0 50 Q 200 150 400 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" style="animation: flowLine 2s linear infinite;" />
+                            <path d="M 0 250 Q 200 150 400 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" style="animation: flowLine 2s linear infinite;" />
+                            <circle cx="400" cy="150" r="8" fill="#fff" style="animation: pulseSubtle 2s infinite;" />
+                            <path d="M 400 150 L 800 150" fill="none" stroke="#4CAF50" stroke-width="2" stroke-dasharray="4 4" style="animation: flowLine 2s linear infinite reverse;" />
+                        </svg>
+                        
+                        <div style="display:flex; justify-content:space-between; width:80%; z-index:2; align-items:center;">
+                            <div style="display:flex; flex-direction:column; gap:var(--space-6)">
+                                <div class="badge badge-neutral" style="padding:8px 16px;">MOBILE CLIENTS</div>
+                                <div class="badge badge-neutral" style="padding:8px 16px;">DESKTOP CLIENTS</div>
+                            </div>
+                            <div class="card" style="background:var(--text-primary); color:var(--bg); padding:var(--space-4) var(--space-6); border-radius:var(--radius-lg); font-weight:700;">
+                                RECONCILE ENGINE
+                            </div>
+                            <div class="badge badge-success" style="padding:8px 16px;">FINAL STATE</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. LIVE EDITOR VIEW -->
+                <section id="view-editor" class="view">
+                    <div style="display:flex; gap:var(--space-6); height: calc(100vh - 120px);">
+                        
+                        <!-- Event Form -->
+                        <div class="card" style="flex: 0 0 320px; display:flex; flex-direction:column;">
+                            <h2 class="section-title">CREATE EVENT</h2>
+                            <div class="form-group">
+                                <label class="form-label">Client ID</label>
+                                <input type="text" id="input-client" class="form-control" value="desktop-01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Device Type</label>
+                                <select id="input-device" class="form-control">
+                                    <option value="desktop">DESKTOP</option>
+                                    <option value="tablet">TABLET</option>
+                                    <option value="mobile">MOBILE</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Selector</label>
+                                <input type="text" id="input-selector" class="form-control" value=".dashboard-grid">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Property</label>
+                                <input type="text" id="input-property" class="form-control" value="grid-template-columns">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Value</label>
+                                <input type="text" id="input-value" class="form-control" value="1fr 1fr 1fr">
+                            </div>
+                            <button id="btn-send-event" class="btn btn-primary" style="margin-top:auto;">SEND EVENT</button>
+                        </div>
+
+                        <!-- Live Preview -->
+                        <div style="flex:1; display:flex; flex-direction:column;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-4);">
+                                <div class="badge badge-neutral">DEVICE PREVIEW</div>
+                                <div style="display:flex; gap:var(--space-2);">
+                                    <button class="btn btn-secondary btn-device-view" data-view="MOBILE">Mobile</button>
+                                    <button class="btn btn-secondary btn-device-view" data-view="TABLET">Tablet</button>
+                                    <button class="btn btn-primary btn-device-view" data-view="DESKTOP">Desktop</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Frame -->
+                            <div style="flex:1; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); display:flex; justify-content:center; padding:var(--space-4); overflow:hidden;">
+                                <div id="preview-frame" style="width:100%; max-width:100%; height:100%; background:#fff; border-radius:var(--radius-sm); border:1px solid var(--border); transition:max-width var(--transition-slow); overflow:hidden; position:relative;">
+                                    
+                                    <!-- Embedded Fake UI -->
+                                    <div style="padding:20px; color:#000; height:100%; font-family:sans-serif;">
+                                        <div style="font-weight:bold; margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid #eee;">Test Application</div>
+                                        <div class="dashboard-grid" style="display:grid; gap:20px; transition:all var(--transition-slow);">
+                                            <div style="background:#f5f5f5; padding:40px; border-radius:8px; border:1px solid #ddd; text-align:center;">Card 1</div>
+                                            <div style="background:#f5f5f5; padding:40px; border-radius:8px; border:1px solid #ddd; text-align:center;">Card 2</div>
+                                            <div style="background:#f5f5f5; padding:40px; border-radius:8px; border:1px solid #ddd; text-align:center;">Card 3</div>
+                                            <div style="background:#f5f5f5; padding:40px; border-radius:8px; border:1px solid #ddd; text-align:center;">Card 4</div>
+                                        </div>
+                                    </div>
+                                    <!-- End Embedded UI -->
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 3. CONFLICT CENTER -->
+                <section id="view-conflicts" class="view">
+                    <h2 class="section-title">CONFLICT CENTER</h2>
+                    <p class="hero-subtitle">Review and understand deterministic reconciliation decisions.</p>
+                    
+                    <div id="conflicts-container" style="max-width:800px; margin:0 auto;">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 4. EVENT STREAM -->
+                <section id="view-events" class="view">
+                    <h2 class="section-title">LIVE EVENT STREAM</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Client</th>
+                                    <th>Device</th>
+                                    <th>Selector</th>
+                                    <th>Mutation</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="events-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. AUDIT LOG -->
+                <section id="view-audit" class="view">
+                    <h2 class="section-title">SYSTEM AUDIT LOG</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Decision</th>
+                                    <th>Winner</th>
+                                    <th>Reason</th>
+                                    <th>Final Value</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 6. CSS OUTPUT -->
+                <section id="view-css" class="view">
+                    <h2 class="section-title">CSS OUTPUT</h2>
+                    <p class="hero-subtitle">The final reconciled stylesheet deterministically generated by the engine.</p>
+                    
+                    <pre id="css-output-block" style="min-height:400px;">/* No CSS Generated Yet */</pre>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <!-- JS -->
+    <script src="/js/api.js"></script>
+    <script src="/js/state.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/views.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
